@@ -73,9 +73,11 @@ refs.forms.forEach((form) => {
     try {
       await postLead(data);
       
-track("generate_lead", {
-        form_id: form.id || form.dataset.form || "lead_form",
-      });   
+      track("generate_lead", {
+  form_id: form.closest("[data-modal]")
+    ? "modal"
+    : form.closest("section")?.id || "page",
+});
       
       form.reset()
       closeModal()
