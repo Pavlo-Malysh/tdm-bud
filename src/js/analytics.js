@@ -9,15 +9,32 @@ export function track(eventName, params = {}) {
   }
 }
 
-// Кліки на телефон і Viber — по всьому сайту, через делегування
+// Які посилання відстежуємо і як їх називаємо
+const CONTACT_METHODS = [
+  { selector: 'a[href^="tel:"]',          method: "phone" },
+  { selector: 'a[href^="viber:"]',        method: "viber" },
+  { selector: 'a[href*="t.me/"]',         method: "telegram" },
+  { selector: 'a[href*="instagram.com"]', method: "instagram" },
+];
+
+// Визначає, в якій частині сайту елемент
+function getLocation(el) {
+  if (el.closest("[data-modal]")) return "modal";
+  return el.closest("section, header, footer")?.id || "page";
+}
+
+// Кліки на контакти по всьому сайту, через делегування
 export function initContactTracking() {
   document.addEventListener("click", (e) => {
-    const link = e.target.closest('a[href^="tel:"], a[href^="viber:"]');
-    if (!link) return;
+    const match = CONTACT_METHODS.find(({ selector }) =>
+      e.target.closest(selector)
+    );
+    if (!match) return;
 
-    const method = link.href.startsWith("tel:") ? "phone" : "viber";
-    const section = link.closest("section, header, footer")?.id || "unknown";
-
-    track("contact_click", { method, link_location: section });
+    const link = e.target.closest(match.selector);
+    track("contact_click", {
+      method: match.method,
+      link_location: getLocation(link),
+    });
   });
 }
