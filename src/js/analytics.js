@@ -18,7 +18,7 @@ const CONTACT_METHODS = [
 ];
 
 // Визначає, в якій частині сайту елемент
-function getLocation(el) {
+export function getLocation(el) {
   if (el.closest("[data-modal]")) return "modal";
   return el.closest("section, header, footer")?.id || "page";
 }
