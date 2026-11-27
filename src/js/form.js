@@ -5,7 +5,7 @@ import "izitoast/dist/css/iziToast.min.css";
 import { refs } from "./refs.js";
 import { closeModal } from "./handler.js";
 import { postLead } from "./projects-api.js";
-import { track } from "./analytics.js";
+import { track, getLocation } from "./analytics.js";
 
 const Schema = Yup.object().shape({
   username: Yup.string().min(3, "Ім'я має містити щонайменше 3 символи")
@@ -73,11 +73,7 @@ refs.forms.forEach((form) => {
     try {
       await postLead(data);
       
-      track("generate_lead", {
-  form_id: form.closest("[data-modal]")
-    ? "modal"
-    : form.closest("section")?.id || "page",
-});
+     track("generate_lead", { form_id: getLocation(form) });
       
       form.reset()
       closeModal()
