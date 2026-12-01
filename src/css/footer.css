@@ -118,6 +118,17 @@
   color: var(--muted-light);
 }
 
+.footer-privacy {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.footer-privacy:hover,
+.footer-privacy:focus-visible {
+  color: var(--light);
+}
+
 
 /* TABLET */
 @media only screen and (min-width: 768px) {

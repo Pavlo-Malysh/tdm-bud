@@ -5,7 +5,8 @@ import "izitoast/dist/css/iziToast.min.css";
 import { refs } from "./refs.js";
 import { closeModal } from "./handler.js";
 import { postLead } from "./projects-api.js";
-import { track, getLocation } from "./analytics.js";
+import { track, getLocation, setUserPhone } from "./analytics.js";
+import { getAttribution } from "./attribution.js";
 
 const Schema = Yup.object().shape({
   username: Yup.string().min(3, "Ім'я має містити щонайменше 3 символи")
@@ -71,9 +72,10 @@ refs.forms.forEach((form) => {
     btnLabel.textContent = "Надсилаємо…";
 
     try {
-      await postLead(data);
-      
-     track("generate_lead", { form_id: getLocation(form) });
+      await postLead({ ...data, ...getAttribution() });
+
+      setUserPhone(data.phone);
+      track("generate_lead", { form_id: getLocation(form) });
       
       form.reset()
       closeModal()

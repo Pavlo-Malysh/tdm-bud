@@ -9,6 +9,25 @@ export function track(eventName, params = {}) {
   }
 }
 
+// Розширені конверсії (Enhanced Conversions): передаємо телефон з форми.
+// Тег Google сам хешує його (SHA-256) перед відправкою — у відкритому вигляді
+// номер у Google не потрапляє. Викликати перед track("generate_lead").
+export function setUserPhone(rawPhone) {
+  const digits = String(rawPhone || "").replace(/\D/g, "");
+  let e164 = "";
+  if (/^380\d{9}$/.test(digits)) e164 = `+${digits}`;
+  else if (/^0\d{9}$/.test(digits)) e164 = `+38${digits}`;
+  if (!e164) return;
+
+  try {
+    if (typeof window.gtag === "function") {
+      window.gtag("set", "user_data", { phone_number: e164 });
+    }
+  } catch (e) {
+    console.warn("analytics:", e);
+  }
+}
+
 // Які посилання відстежуємо і як їх називаємо
 const CONTACT_METHODS = [
   { selector: 'a[href^="tel:"]',          method: "phone" },
