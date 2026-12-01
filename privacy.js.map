@@ -1,0 +1,1 @@
+{"version":3,"file":"privacy.js","sources":["../src/js/privacy.js"],"sourcesContent":["import '@fontsource-variable/manrope';\n\nimport { initContactTracking } from \"./analytics.js\";\nimport { captureAttribution } from \"./attribution.js\";\n\ncaptureAttribution();\ninitContactTracking();\n"],"names":["captureAttribution","initContactTracking"],"mappings":"2FAKAA,IACAC,EAAqB"}
