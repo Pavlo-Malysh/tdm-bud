@@ -1,7 +1,7 @@
 .hero {
   margin: 0 auto;
   background-image: linear-gradient(rgba(23, 19, 15, 0.48), rgba(23, 19, 15, 0.48)),
-    url(../img/hero/hero-img4.jpg);
+    url(../img/hero/hero-img4-mobile.jpg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -197,6 +197,8 @@
 /* TABLET */
 @media screen and (min-width: 768px) {
   .hero {
+    background-image: linear-gradient(rgba(23, 19, 15, 0.48), rgba(23, 19, 15, 0.48)),
+      url(../img/hero/hero-img4.jpg);
     padding-top: 100px;
     padding-bottom: 64px;
   }
